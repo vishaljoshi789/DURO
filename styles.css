@@ -699,10 +699,15 @@ button {
 }
 
 .process-icon {
-  font-size: 1.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  background-color: var(--color-primary-light);
+  color: var(--color-deep-forest);
+  border: 1px solid var(--color-primary-border);
   margin-bottom: 1.25rem;
-  display: inline-block;
-  line-height: 1;
 }
 
 .process-title {
