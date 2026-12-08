@@ -1,6 +1,6 @@
 /**
  * DURO WINDOWS & DOORS - Architectural Fenestration
- * Client Interactions, Animations, Responsive Drawer & Form Notification Handlers
+ * Client Interactions, Animations, Technical Catalogue Tabs, Responsive Drawer & Form Handlers
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -25,11 +25,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function openMobileMenu() {
     mobileDrawer?.classList.add('open');
+    mobileDrawer?.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
   }
 
   function closeMobileMenu() {
     mobileDrawer?.classList.remove('open');
+    mobileDrawer?.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
   }
 
@@ -73,13 +75,12 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }, {
       root: null,
-      threshold: 0.12,
-      rootMargin: '0px 0px -40px 0px'
+      threshold: 0.1,
+      rootMargin: '0px 0px -36px 0px'
     });
 
     revealElements.forEach(el => revealObserver.observe(el));
   } else {
-    // Fallback for older browsers
     revealElements.forEach(el => el.classList.add('is-visible'));
   }
 
@@ -90,13 +91,12 @@ document.addEventListener('DOMContentLoaded', () => {
   function animateCounters() {
     counterElements.forEach(counter => {
       const target = parseInt(counter.getAttribute('data-target') || '0', 10);
-      const duration = 1600; // ms
+      const duration = 1500;
       const startTime = performance.now();
 
       function updateCounter(currentTime) {
         const elapsed = currentTime - startTime;
         const progress = Math.min(elapsed / duration, 1);
-        // Easing out cubic
         const easeOut = 1 - Math.pow(1 - progress, 3);
         const currentVal = Math.floor(easeOut * target);
 
@@ -132,101 +132,42 @@ document.addEventListener('DOMContentLoaded', () => {
     animateCounters();
   }
 
-  // 6. Hero Product Line Switcher with Smooth Crossfade Transition
-  const toggleUpvc = document.getElementById('toggleUpvc');
-  const toggleAlu = document.getElementById('toggleAlu');
-  const heroImage = document.getElementById('heroWindowImage');
-  const heroBadge = document.getElementById('heroTopBadge');
-  const heroSeriesName = document.getElementById('heroSeriesName');
-  const heroStandardCode = document.getElementById('heroStandardCode');
-  
-  const metaThermal = document.getElementById('metaThermal');
-  const metaDesign = document.getElementById('metaDesign');
-  const metaAcoustic = document.getElementById('metaAcoustic');
-  const metaSecurity = document.getElementById('metaSecurity');
+  // 6. System Aluminium Technical Catalogue Section Switcher
+  const techTabBtns = document.querySelectorAll('.tech-tab-btn[data-tech-target]');
+  const techPanels = document.querySelectorAll('.tech-panel');
 
-  const productsData = {
-    upvc: {
-      image: 'assets/schuco-kitchen-reference.png',
-      badge: 'GERMAN PRECISION PVC-U SYSTEM',
-      series: 'DURO · Acoustic & Multi-Chamber uPVC',
-      standard: 'Superior Sound & Climate Shield',
-      meta: {
-        acoustic: '45 dB Noise Shield',
-        design: 'Multi-Chamber Fusion',
-        thermal: 'Tropical Heat Barrier',
-        security: 'Multi-Point Locking'
-      }
-    },
-    alu: {
-      image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=85',
-      badge: 'ARCHITECTURAL SYSTEM ALUMINIUM',
-      series: 'DURO · Slimline Aluminium Series',
-      standard: 'Expansive Views & Structural Strength',
-      meta: {
-        acoustic: '42 dB Acoustic Glaze',
-        design: '18mm Ultra-Slim Interlock',
-        thermal: 'Polyamide Thermal Break',
-        security: 'Heavy-Duty Carriage & Lock'
-      }
-    }
-  };
+  if (techTabBtns.length > 0 && techPanels.length > 0) {
+    techTabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-tech-target');
 
-  let isSwitching = false;
+        techTabBtns.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        techPanels.forEach(panel => {
+          panel.classList.remove('active');
+        });
 
-  function setHeroProduct(type) {
-    if (isSwitching) return;
-    const isUpvc = type === 'upvc';
-    const activeBtn = isUpvc ? toggleUpvc : toggleAlu;
-    const inactiveBtn = isUpvc ? toggleAlu : toggleUpvc;
-
-    if (activeBtn?.classList.contains('active')) return;
-
-    isSwitching = true;
-    activeBtn?.classList.add('active');
-    inactiveBtn?.classList.remove('active');
-
-    const data = isUpvc ? productsData.upvc : productsData.alu;
-
-    // Smooth image crossfade
-    if (heroImage) {
-      heroImage.classList.add('fade-transition');
-    }
-
-    setTimeout(() => {
-      if (heroImage) heroImage.src = data.image;
-      if (heroBadge) heroBadge.textContent = data.badge;
-      if (heroSeriesName) heroSeriesName.textContent = data.series;
-      if (heroStandardCode) heroStandardCode.textContent = data.standard;
-      if (metaThermal) metaThermal.textContent = data.meta.thermal;
-      if (metaDesign) metaDesign.textContent = data.meta.design;
-      if (metaAcoustic) metaAcoustic.textContent = data.meta.acoustic;
-      if (metaSecurity) metaSecurity.textContent = data.meta.security;
-
-      setTimeout(() => {
-        if (heroImage) {
-          heroImage.classList.remove('fade-transition');
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        const targetPanel = document.getElementById(targetId);
+        if (targetPanel) {
+          targetPanel.classList.add('active');
         }
-        isSwitching = false;
-      }, 60);
-    }, 220);
+      });
+    });
   }
 
-  if (toggleUpvc && toggleAlu) {
-    toggleUpvc.addEventListener('click', () => setHeroProduct('upvc'));
-    toggleAlu.addEventListener('click', () => setHeroProduct('alu'));
-  }
-
-  // 7. Contact Form Submission & WhatsApp Notification Handlers
+  // 7. Contact Form Submission & Instant WhatsApp Notification Handlers
   const inquiryForm = document.getElementById('projectInquiryForm');
   const sendWhatsAppBtn = document.getElementById('sendWhatsAppBtn');
   const formStatus = document.getElementById('formStatusMsg');
 
-  // Helper to gather form details
   function getFormData() {
     return {
       name: document.getElementById('clientName')?.value.trim() || 'Prospective Client',
-      company: document.getElementById('clientCompany')?.value.trim() || 'Independent Practice',
+      company: document.getElementById('clientCompany')?.value.trim() || 'Not specified',
       email: document.getElementById('clientEmail')?.value.trim() || 'Not provided',
       phone: document.getElementById('clientPhone')?.value.trim() || 'Not provided',
       city: document.getElementById('clientCity')?.value.trim() || 'Not specified',
@@ -236,7 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
   }
 
-  // A. Instant WhatsApp Notification Dispatch
+  // A. Instant WhatsApp Dispatch (+91 8171242786)
   if (sendWhatsAppBtn) {
     sendWhatsAppBtn.addEventListener('click', () => {
       const data = getFormData();
@@ -251,13 +192,13 @@ document.addEventListener('DOMContentLoaded', () => {
                    `*Scope Details:* ${data.message}\n\n` +
                    `_Transmitted via DURO Architectural Portal_`;
 
-      const targetPhone = '912049118800'; // DURO engineering WhatsApp helpline
+      const targetPhone = '918171242786';
       const waUrl = `https://wa.me/${targetPhone}?text=${encodeURIComponent(text)}`;
-      window.open(waUrl, '_blank');
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
     });
   }
 
-  // B. Standard Form Submission Handler (Supports Web3Forms / Formspree / Simulated Dispatch)
+  // B. Standard Form Submission Handler (Supports Web3Forms / Simulated Dispatch)
   if (inquiryForm) {
     inquiryForm.addEventListener('submit', async (e) => {
       const accessKeyInput = inquiryForm.querySelector('input[name="access_key"]');
@@ -279,7 +220,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
           if (formStatus) {
             formStatus.style.display = 'block';
-            formStatus.innerHTML = `<strong>Inquiry Received Successfully.</strong><br>Your project requirements have been recorded. A fenestration specialist will deliver initial opening schedules and recommendations within 24 business hours.`;
+            formStatus.innerHTML = `<strong>Inquiry Received Successfully.</strong><br>Your project requirements have been recorded. For immediate review, you can also reach us on WhatsApp at <strong>+91 81712 42786</strong> or call <strong>+91 98978 87139</strong>.`;
           }
 
           setTimeout(() => {
@@ -287,9 +228,8 @@ document.addEventListener('DOMContentLoaded', () => {
             submitBtn.style.backgroundColor = '';
             submitBtn.style.borderColor = '';
           }, 5000);
-        }, 900);
+        }, 800);
       }
-      // If configured with active key, submits directly via Web3Forms
     });
   }
 

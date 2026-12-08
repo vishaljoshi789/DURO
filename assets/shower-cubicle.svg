@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Frameless Tempered Glass Shower Cubicle Enclosure">
+  <defs>
+    <linearGradient id="wallGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2f4f2"/>
+      <stop offset="100%" stop-color="#dfe4e0"/>
+    </linearGradient>
+    <linearGradient id="tileShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8ece9"/>
+      <stop offset="100%" stop-color="#cfd6d1"/>
+    </linearGradient>
+    <linearGradient id="glassTint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d8ebe3" stop-opacity="0.48"/>
+      <stop offset="50%" stop-color="#b8d9cb" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#9dc7b6" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="glassShine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.0"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c6cdc8"/>
+      <stop offset="100%" stop-color="#aeb7b1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Bathroom Architecture Background -->
+  <rect width="800" height="470" fill="url(#wallGrad)"/>
+  <polygon points="0,470 800,470 800,600 0,600" fill="url(#floorGrad)"/>
+
+  <!-- Left Side Architectural Wall Perspective -->
+  <polygon points="0,0 240,55 240,470 0,540" fill="url(#tileShade)"/>
+  <line x1="240" y1="55" x2="240" y2="470" stroke="#b9c2bc" stroke-width="2"/>
+
+  <!-- Subtle Stone Tile Grid Lines -->
+  <g stroke="#c6ceca" stroke-width="1" opacity="0.65">
+    <line x1="240" y1="150" x2="800" y2="150"/>
+    <line x1="240" y1="255" x2="800" y2="255"/>
+    <line x1="240" y1="360" x2="800" y2="360"/>
+    <line x1="420" y1="55" x2="420" y2="470"/>
+    <line x1="610" y1="55" x2="610" y2="470"/>
+    <line x1="0" y1="130" x2="240" y2="150"/>
+    <line x1="0" y1="260" x2="240" y2="255"/>
+    <line x1="0" y1="390" x2="240" y2="360"/>
+  </g>
+
+  <!-- Overhead Rainfall Shower Fixture -->
+  <rect x="468" y="40" width="8" height="46" fill="#232c35"/>
+  <rect x="424" y="84" width="96" height="8" rx="3" fill="#181f26"/>
+  <rect x="330" y="210" width="8" height="75" rx="2" fill="#232c35"/>
+  <circle cx="334" cy="245" r="11" fill="#181f26"/>
+
+  <!-- Built-in Wall Niche -->
+  <rect x="520" y="215" width="95" height="125" fill="#cdd5d0" stroke="#b2bcb6" stroke-width="2"/>
+  <rect x="528" y="223" width="79" height="109" fill="#dde3df"/>
+
+  <!-- Linear Floor Drain inside Shower -->
+  <rect x="320" y="486" width="210" height="9" rx="2" fill="#232c35" opacity="0.75"/>
+
+  <!-- Fixed Return Glass Panel (Right) -->
+  <polygon points="590,62 675,40 675,545 590,505" fill="url(#glassTint)" stroke="#232c35" stroke-width="2.5"/>
+  <polygon points="590,62 675,40 675,545 590,505" fill="url(#glassShine)"/>
+
+  <!-- Fixed Front Glass Panel (Left) -->
+  <rect x="240" y="62" width="150" height="443" fill="url(#glassTint)" stroke="#289643" stroke-width="1.5" stroke-opacity="0.45"/>
+  <rect x="240" y="62" width="150" height="443" fill="url(#glassShine)"/>
+
+  <!-- Hinged Frameless Tempered Glass Door (Center) -->
+  <rect x="394" y="64" width="192" height="439" fill="url(#glassTint)" stroke="#11161d" stroke-width="2"/>
+  <rect x="394" y="64" width="192" height="439" fill="url(#glassShine)"/>
+
+  <!-- Slim Top Stabilization Header Bar & Wall Clamps -->
+  <rect x="236" y="57" width="358" height="7" fill="#11161d"/>
+  <polygon points="590,57 678,34 678,41 590,64" fill="#11161d"/>
+
+  <!-- Bottom Perimeter Water-Seal Sweep & Floor Channel -->
+  <rect x="238" y="502" width="354" height="6" fill="#181f26" opacity="0.85"/>
+  <rect x="394" y="499" width="192" height="4" fill="#289643" opacity="0.45"/>
+
+  <!-- Matte Black Glass-to-Glass Hinges -->
+  <rect x="387" y="128" width="16" height="32" rx="2" fill="#11161d"/>
+  <rect x="387" y="410" width="16" height="32" rx="2" fill="#11161d"/>
+
+  <!-- Vertical Architectural Pull Handle -->
+  <rect x="556" y="232" width="7" height="105" rx="3" fill="#11161d"/>
+  <rect x="546" y="242" width="10" height="5" fill="#232c35"/>
+  <rect x="546" y="322" width="10" height="5" fill="#232c35"/>
+
+  <!-- Magnetic Seal Strip Detail -->
+  <line x1="587" y1="64" x2="587" y2="503" stroke="#0f382c" stroke-width="2" stroke-opacity="0.65"/>
+
+  <!-- Architectural Callout Pill -->
+  <g transform="translate(36, 526)">
+    <rect width="232" height="38" rx="2" fill="#11161d" fill-opacity="0.88"/>
+    <rect width="4" height="38" fill="#289643"/>
+    <text x="16" y="23" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#ffffff">10–12MM TOUGHENED SAFETY GLASS</text>
+  </g>
+</svg>
