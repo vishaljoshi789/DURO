@@ -63,8 +63,21 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 4. Scroll Reveal Engine (IntersectionObserver)
-  const revealElements = document.querySelectorAll('.reveal-up, .reveal-fade');
+  // 4. Safe Scroll Reveal Engine (Never leaves jumped/scrolled elements hidden)
+  const revealElements = Array.from(document.querySelectorAll('.reveal-up, .reveal-fade'));
+  document.documentElement.classList.add('reveal-ready');
+
+  function revealVisibleElements() {
+    const thresholdY = window.innerHeight + 140;
+    revealElements.forEach(el => {
+      if (el.classList.contains('is-visible')) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= thresholdY) {
+        el.classList.add('is-visible');
+      }
+    });
+  }
+
   if ('IntersectionObserver' in window) {
     const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
@@ -75,11 +88,14 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }, {
       root: null,
-      threshold: 0.1,
-      rootMargin: '0px 0px -36px 0px'
+      threshold: 0.01,
+      rootMargin: '120px 0px 140px 0px'
     });
 
     revealElements.forEach(el => revealObserver.observe(el));
+    window.addEventListener('scroll', revealVisibleElements, { passive: true });
+    window.addEventListener('hashchange', () => setTimeout(revealVisibleElements, 60));
+    revealVisibleElements();
   } else {
     revealElements.forEach(el => el.classList.add('is-visible'));
   }

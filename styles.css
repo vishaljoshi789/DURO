@@ -54,13 +54,13 @@ html {
   background-color: var(--color-bg-base);
   -webkit-font-smoothing: antialiased;
   max-width: 100vw;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
   line-height: 1.65;
   max-width: 100vw;
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
 }
 
@@ -186,6 +186,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1.5rem;
 }
 
 .brand-logo {
@@ -239,13 +240,13 @@ button {
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 2rem;
+  gap: 1.35rem;
 }
 
 .nav-link {
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--color-text-main);
   padding: 0.5rem 0;
@@ -262,6 +263,11 @@ button {
   align-items: center;
   gap: 1rem;
   flex-shrink: 0;
+}
+
+.header-actions .btn {
+  padding: 0.68rem 1.15rem;
+  font-size: 0.75rem;
 }
 
 /* Mobile Hamburger Toggle */
@@ -1238,8 +1244,8 @@ button {
   bottom: 0;
   left: 0;
   right: 0;
-  padding: 1.25rem 1.5rem;
-  background: linear-gradient(to top, rgba(17, 22, 29, 0.92) 0%, transparent 100%);
+  padding: 4.25rem 1.5rem 1.35rem;
+  background: linear-gradient(to top, rgba(11, 16, 22, 0.96) 0%, rgba(11, 16, 22, 0.86) 62%, rgba(11, 16, 22, 0) 100%);
   color: #ffffff;
 }
 
@@ -1247,6 +1253,7 @@ button {
   font-family: var(--font-serif);
   font-size: 1.125rem;
   font-weight: 600;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
 }
 
 .gallery-project-sub {
@@ -1477,7 +1484,7 @@ button {
 .site-footer {
   background-color: var(--color-dark);
   color: #ffffff;
-  padding: 4.5rem 0 2.25rem;
+  padding: 4.5rem 0 5.5rem;
   border-top: 1px solid var(--color-dark-border);
 }
 
@@ -1518,9 +1525,14 @@ button {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1.25rem;
   padding-top: 2rem;
   font-size: 0.8125rem;
   color: var(--color-text-light);
+}
+
+.footer-bottom-bar a {
+  white-space: nowrap;
 }
 
 /* Floating Actions */
@@ -1593,12 +1605,13 @@ button {
    ========================================================================== */
 
 .system-section {
-  padding: 5.5rem 0;
+  padding: 4.75rem 0 5.5rem;
   border-bottom: 1px solid var(--color-border);
 }
 
 .system-section--upvc {
   background-color: var(--color-bg-subtle);
+  padding-top: 3.75rem;
 }
 
 .system-section--aluminium {
@@ -1623,9 +1636,14 @@ button {
 
 .system-showcase-grid {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: 1fr 1fr;
   gap: 2rem;
   margin-bottom: 3.25rem;
+}
+
+.img-crop-bottom {
+  object-fit: cover;
+  object-position: center bottom;
 }
 
 .system-feature-card {
@@ -2130,7 +2148,7 @@ button {
 
 .gallery-item.col-4-tall {
   grid-column: span 4;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 4 / 3;
 }
 
 .gallery-project-desc {
@@ -2154,31 +2172,31 @@ button {
    PROFESSIONAL ANIMATIONS & SCROLL REVEALS
    ========================================================================== */
 
-.reveal-up {
+/* Safe scroll reveal: only hides when JS activates reveal engine and always resolves cleanly */
+html.reveal-ready .reveal-up {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(18px);
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 
-.reveal-fade {
+html.reveal-ready .reveal-fade {
   opacity: 0;
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity;
 }
 
-.reveal-up.is-visible,
-.reveal-fade.is-visible {
+html.reveal-ready .reveal-up.is-visible,
+html.reveal-ready .reveal-fade.is-visible {
   opacity: 1 !important;
   transform: translateY(0) !important;
 }
 
-/* Stagger Delays for Natural Editorial Sequencing */
-.delay-1 { transition-delay: 0.08s; }
-.delay-2 { transition-delay: 0.16s; }
-.delay-3 { transition-delay: 0.24s; }
-.delay-4 { transition-delay: 0.32s; }
-.delay-5 { transition-delay: 0.40s; }
+.delay-1 { transition-delay: 0.04s; }
+.delay-2 { transition-delay: 0.08s; }
+.delay-3 { transition-delay: 0.12s; }
+.delay-4 { transition-delay: 0.16s; }
+.delay-5 { transition-delay: 0.20s; }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal-up,
@@ -2196,8 +2214,8 @@ button {
    RESPONSIVE BREAKPOINTS (TABLET: <= 1080px)
    ========================================================================== */
 
-@media (max-width: 1080px) {
-  /* 1. Header Switches to Mobile Drawer at 1080px to prevent tablet overflow */
+@media (max-width: 1120px) {
+  /* 1. Header Switches to Mobile Drawer at 1120px to prevent desktop/tablet crowding */
   .main-nav {
     display: none;
   }
@@ -2212,6 +2230,42 @@ button {
   .container {
     padding-left: 1.75rem;
     padding-right: 1.75rem;
+  }
+
+  /* Stack split section headers cleanly on tablet */
+  .section-head-split {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .section-head-split .lead-text {
+    max-width: 100% !important;
+  }
+
+  /* Keep floating controls tucked on bottom-right above extra footer padding */
+  .floating-whatsapp {
+    left: auto;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    width: 48px;
+    height: 48px;
+  }
+  .back-to-top {
+    right: 1.35rem;
+    bottom: 4.85rem;
+    width: 42px;
+    height: 42px;
+  }
+
+  .site-footer {
+    padding-bottom: 8.5rem;
+  }
+
+  .footer-bottom-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
   }
 
   /* 3. Hero Grid Stacks on Tablets */
@@ -2408,9 +2462,31 @@ button {
     white-space: normal;
   }
 
-  /* Table Swipe Affordance */
+  /* Table Swipe Affordance & Mobile Column Proportions */
   .table-scroll-hint {
     display: block;
+  }
+  .matrix-table {
+    min-width: 560px;
+  }
+  .matrix-table th,
+  .matrix-table td {
+    padding: 0.85rem 0.9rem;
+    font-size: 0.8rem;
+  }
+  .matrix-table th:first-child,
+  .matrix-table td:first-child {
+    min-width: 132px;
+    max-width: 150px;
+    white-space: normal;
+  }
+  .tech-data-table {
+    min-width: 520px;
+  }
+  .tech-data-table th,
+  .tech-data-table td {
+    padding: 0.75rem 0.9rem;
+    font-size: 0.8rem;
   }
 
   /* Gallery Single Column on Mobile */
@@ -2498,10 +2574,15 @@ button {
 
   .floating-whatsapp {
     bottom: 1rem;
-    left: 1rem;
+    right: 1rem;
+    left: auto;
+    width: 46px;
+    height: 46px;
   }
   .back-to-top {
-    bottom: 1rem;
-    right: 1rem;
+    bottom: 4.4rem;
+    right: 1.1rem;
+    width: 40px;
+    height: 40px;
   }
 }
