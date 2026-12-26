@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Glass Partitions (Office & Residential) | DURO</title>
+  <meta name="description" content="DURO architectural frameless and slim-channel glass partitions for offices and modern residences.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ========================================================================
+       GLOBAL STICKY HEADER & TAQA-INSPIRED MULTI-PAGE NAVIGATION
+       ======================================================================== -->
+  <header id="siteHeader" class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="DURO Windows &amp; Doors">
+        <div class="brand-symbol"></div>
+        <div class="brand-text">
+          <span class="brand-title">DURO</span>
+          <span class="brand-sub">WINDOWS &amp; DOORS</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+
+        <div class="nav-dropdown-wrap">
+          <a href="#" class="nav-link nav-dropdown-trigger active" aria-haspopup="true">
+            <span>Products</span>
+            <span class="nav-chevron" aria-hidden="true">▾</span>
+          </a>
+          <div class="desktop-dropdown-menu" role="menu">
+            <div class="dropdown-row has-flyout">
+              <a href="aluminium-sliding.html" class="dropdown-row-link">
+                <span>Doors &amp; Windows</span>
+                <span aria-hidden="true">›</span>
+              </a>
+              <div class="dropdown-flyout">
+                <div class="flyout-head-col">
+                  <span class="flyout-head-title">uPVC</span>
+                  <a href="upvc-systems.html#sliding" class="flyout-sub-link">Sliding</a>
+                  <a href="upvc-systems.html#casement" class="flyout-sub-link">Casement</a>
+                  <a href="upvc-systems.html#doors" class="flyout-sub-link">Doors</a>
+                </div>
+                <div class="flyout-head-col">
+                  <span class="flyout-head-title">System Aluminium</span>
+                  <a href="aluminium-sliding.html" class="flyout-sub-link">Sliding (25 / 29 / 41 / Ultra Slim)</a>
+                  <a href="aluminium-casement.html" class="flyout-sub-link">Casement (40 / 50 / 60mm)</a>
+                  <a href="aluminium-minimal-slide.html" class="flyout-sub-link">Minimal Slide</a>
+                  <a href="aluminium-lift-slide.html" class="flyout-sub-link">Lift &amp; Slide</a>
+                  <a href="aluminium-doors.html" class="flyout-sub-link">Doors</a>
+                </div>
+              </div>
+            </div>
+            <div class="dropdown-row">
+              <a href="glass-partitions.html" class="dropdown-row-link">
+                <span>Glass Partitions</span>
+                <span aria-hidden="true">›</span>
+              </a>
+            </div>
+            <div class="dropdown-row">
+              <a href="glazing.html" class="dropdown-row-link">
+                <span>Glazing</span>
+                <span aria-hidden="true">›</span>
+              </a>
+            </div>
+            <div class="dropdown-row">
+              <a href="shower-cubicles.html" class="dropdown-row-link">
+                <span>Shower Cubicles</span>
+                <span aria-hidden="true">›</span>
+              </a>
+            </div>
+            <div class="dropdown-row">
+              <a href="railings.html" class="dropdown-row-link">
+                <span>Railings</span>
+                <span aria-hidden="true">›</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="index.html#scope" class="nav-link">Scope &amp; Process</a>
+        <a href="index.html#comparison" class="nav-link">System Matrix</a>
+        <a href="index.html#recent-projects" class="nav-link">Projects</a>
+        <a href="index.html#inquiry" class="nav-link">Contact Us</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="index.html#inquiry" class="btn btn-primary">
+          <span>Request Proposal</span>
+          <span class="btn-arrow">→</span>
+        </a>
+
+        <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="Open Navigation Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile & Tablet Accordion Drawer -->
+  <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-content">
+      <div class="mobile-drawer-header">
+        <div class="brand-logo">
+          <div class="brand-symbol"></div>
+          <div class="brand-text">
+            <span class="brand-title">DURO</span>
+            <span class="brand-sub">WINDOWS &amp; DOORS</span>
+          </div>
+        </div>
+        <button id="mobileCloseBtn" class="mobile-close-btn" type="button" aria-label="Close Menu">✕</button>
+      </div>
+
+      <ul class="mobile-nav-accordion">
+        <li class="mobile-acc-item">
+          <div class="mobile-acc-row">
+            <a href="index.html" class="mobile-acc-link">Home</a>
+          </div>
+        </li>
+
+        <li class="mobile-acc-item is-open">
+          <div class="mobile-acc-row">
+            <a href="#" class="mobile-acc-link">Products</a>
+            <button type="button" class="mobile-acc-toggle" aria-expanded="true" aria-label="Toggle Products Menu">⌃</button>
+          </div>
+          <div class="mobile-acc-sub">
+            <div class="mobile-sub-item is-open">
+              <div class="mobile-sub-row">
+                <a href="aluminium-sliding.html" class="mobile-sub-link">Doors &amp; Windows</a>
+                <button type="button" class="mobile-sub-toggle" aria-expanded="true" aria-label="Toggle Doors and Windows">&lt;</button>
+              </div>
+              <div class="mobile-sub-nested">
+                <div class="mobile-head-group">
+                  <span class="mobile-head-label">uPVC</span>
+                  <a href="upvc-systems.html#sliding" class="mobile-nested-link">Sliding</a>
+                  <a href="upvc-systems.html#casement" class="mobile-nested-link">Casement</a>
+                  <a href="upvc-systems.html#doors" class="mobile-nested-link">Doors</a>
+                </div>
+                <div class="mobile-head-group">
+                  <span class="mobile-head-label">System Aluminium</span>
+                  <a href="aluminium-sliding.html" class="mobile-nested-link">Sliding Systems (25 / 29 / 41 / Ultra Slim)</a>
+                  <a href="aluminium-casement.html" class="mobile-nested-link">Casement Systems (40 / 50 / 60mm)</a>
+                  <a href="aluminium-minimal-slide.html" class="mobile-nested-link">Minimal Slide</a>
+                  <a href="aluminium-lift-slide.html" class="mobile-nested-link">Lift &amp; Slide</a>
+                  <a href="aluminium-doors.html" class="mobile-nested-link">Doors</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="mobile-sub-item">
+              <div class="mobile-sub-row">
+                <a href="glass-partitions.html" class="mobile-sub-link">Glass Partitions</a>
+                <a href="glass-partitions.html" class="mobile-sub-toggle" aria-label="Open Glass Partitions">›</a>
+              </div>
+            </div>
+
+            <div class="mobile-sub-item">
+              <div class="mobile-sub-row">
+                <a href="glazing.html" class="mobile-sub-link">Glazing</a>
+                <a href="glazing.html" class="mobile-sub-toggle" aria-label="Open Glazing">›</a>
+              </div>
+            </div>
+
+            <div class="mobile-sub-item">
+              <div class="mobile-sub-row">
+                <a href="shower-cubicles.html" class="mobile-sub-link">Shower Cubicles</a>
+                <a href="shower-cubicles.html" class="mobile-sub-toggle" aria-label="Open Shower Cubicles">›</a>
+              </div>
+            </div>
+
+            <div class="mobile-sub-item">
+              <div class="mobile-sub-row">
+                <a href="railings.html" class="mobile-sub-link">Railings</a>
+                <a href="railings.html" class="mobile-sub-toggle" aria-label="Open Railings">›</a>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="mobile-acc-item">
+          <div class="mobile-acc-row">
+            <a href="index.html#scope" class="mobile-acc-link">Scope &amp; Process</a>
+          </div>
+        </li>
+
+        <li class="mobile-acc-item">
+          <div class="mobile-acc-row">
+            <a href="index.html#recent-projects" class="mobile-acc-link">Recent Projects</a>
+          </div>
+        </li>
+
+        <li class="mobile-acc-item">
+          <div class="mobile-acc-row">
+            <a href="index.html#inquiry" class="mobile-acc-link">Contact &amp; Map</a>
+          </div>
+        </li>
+      </ul>
+
+      <div class="mobile-drawer-footer">
+        <p>
+          <strong>DURO Windows &amp; Doors</strong><br>
+          Direct Consultation: <a href="tel:+919897887139">+91 98978 87139</a><br>
+          Instant WhatsApp: <a href="https://wa.me/918171242786" target="_blank" rel="noopener noreferrer">+91 81712 42786</a>
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="page-breadcrumb-bar">
+    <div class="container">
+      <div class="breadcrumb-list">
+        <a href="index.html">DURO</a><span>/</span><span>PRODUCTS</span><span>/</span><span class="breadcrumb-current">GLASS PARTITIONS</span>
+      </div>
+    </div>
+  </div>
+  <section class="taqa-section">
+    <div class="container">
+      <div class="taqa-intro">
+        <span class="taqa-eyebrow">ARCHITECTURAL INTERIORS</span>
+        <h1 class="taqa-title">Acoustic &amp; Slim<span>Glass Partitions</span></h1>
+        <p class="taqa-subtitle">
+          Frameless, slim-profile aluminium channel, and sliding interior glass partitions dividing executive cabins, residences, and studios while maintaining natural daylight flow.
+        </p>
+      </div>
+    </div>
+  </section>
+  <section id="partitions-spec" class="series-detail-block">
+    <div class="container">
+      <div class="series-detail-grid">
+        <div class="series-sheet-viewer">
+          <img src="assets/glass-partitions.jpg" alt="Frameless &amp; Slim-Profile Glass Partitions Technical Profile &amp; Cross-Section Sheet" loading="lazy">
+          <div class="series-sheet-caption">
+            <span>Frameless Acoustic Glass Partition Installation</span>
+            <span>6063-T6 Alloy</span>
+          </div>
+        </div>
+        <div class="series-spec-panel">
+          <div class="series-spec-head">
+            <span class="taqa-card-index" style="margin-bottom:0.35rem;">INTERIOR SPACE · OFFICE &amp; RESIDENTIAL</span>
+            <h3>Frameless &amp; Slim-Profile Glass Partitions</h3>
+            <p>Single-glazed and acoustic double-glazed partition walls with patch fittings, hydraulic floor springs, and concealed top tracks.</p>
+          </div>
+          <div class="series-spec-rows">
+            <div class="series-spec-row">
+              <span class="series-spec-key">Glass Options</span>
+              <span class="series-spec-val">10mm / 12mm Toughened · Laminated Acoustic Safety Glass</span>
+            </div>
+            <div class="series-spec-row">
+              <span class="series-spec-key">Channel Profile</span>
+              <span class="series-spec-val">Slim Anodized / Matte Black Powder-Coated Aluminium</span>
+            </div>
+            <div class="series-spec-row">
+              <span class="series-spec-key">Door Hardware</span>
+              <span class="series-spec-val">Hydraulic Floor Springs, Patch Fittings &amp; Pull Handles</span>
+            </div>
+            <div class="series-spec-row">
+              <span class="series-spec-key">Acoustic &amp; Privacy Options</span>
+              <span class="series-spec-val">Clear, Frosted, Fluted, Switchable, or Tinted Glass</span>
+            </div>
+            <div class="series-spec-row">
+              <span class="series-spec-key">Applications</span>
+              <span class="series-spec-val">Corporate Offices, Meeting Cabins, Home Studies &amp; Living Zones</span>
+            </div>
+          </div>
+          <div class="series-spec-actions">
+            <a href="index.html#inquiry" class="btn btn-primary">Request Quote &amp; CAD Details →</a>
+            <a href="https://wa.me/918171242786" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 2C6.505 2 2.016 6.488 2.016 12.016c0 1.956.565 3.782 1.542 5.328L2 22l4.832-1.523c1.479.882 3.208 1.393 5.199 1.393 5.526 0 10.016-4.488 10.016-10.016C22.047 6.488 17.557 2 12.031 2zm0 18.232c-1.745 0-3.364-.492-4.739-1.344l-.34-.211-2.869.904.918-2.793-.231-.365c-.947-1.492-1.46-3.236-1.46-5.067 0-4.57 3.719-8.289 8.289-8.289 4.57 0 8.289 3.719 8.289 8.289 0 4.57-3.719 8.289-8.289 8.289zm4.544-6.195c-.249-.125-1.473-.727-1.701-.81-.229-.083-.395-.125-.561.125-.166.249-.644.81-.789.977-.145.166-.291.187-.54.062-.249-.125-1.052-.388-2.003-1.237-.741-.661-1.241-1.477-1.386-1.726-.145-.249-.015-.383.109-.507.112-.112.249-.291.374-.436.125-.145.166-.249.249-.415.083-.166.042-.311-.021-.436-.062-.125-.561-1.35-.769-1.85-.202-.487-.408-.42-.561-.428l-.478-.008c-.166 0-.436.062-.664.311-.229.249-.873.853-.873 2.079s.894 2.41 1.019 2.576c.125.166 1.758 2.684 4.258 3.764.595.257 1.06.41 1.423.526.598.19 1.142.163 1.572.099.479-.071 1.473-.602 1.681-1.184.208-.582.208-1.08.145-1.184-.062-.104-.229-.166-.478-.291z"/></svg>
+              <span>WhatsApp Desk</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="inquiry-section" style="padding: 4rem 0;">
+    <div class="container" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:2rem;">
+      <div style="max-width: 640px;">
+        <div class="classic-tag inverted">TECHNICAL PROPOSALS &amp; SITE SURVEY</div>
+        <h2 class="h2-title inverted" style="margin-bottom:0.75rem;">Need Office or Home Glass Partitions?</h2>
+        <p class="lead-text inverted">Share room lengths and ceiling heights on +91 81712 42786 (WhatsApp) or call +91 98978 87139.</p>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:0.85rem;">
+        <a href="tel:+919897887139" class="btn btn-primary">Call +91 98978 87139</a>
+        <a href="https://wa.me/918171242786?text=Glass%20Partitions%20Inquiry" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 2C6.505 2 2.016 6.488 2.016 12.016c0 1.956.565 3.782 1.542 5.328L2 22l4.832-1.523c1.479.882 3.208 1.393 5.199 1.393 5.526 0 10.016-4.488 10.016-10.016C22.047 6.488 17.557 2 12.031 2zm0 18.232c-1.745 0-3.364-.492-4.739-1.344l-.34-.211-2.869.904.918-2.793-.231-.365c-.947-1.492-1.46-3.236-1.46-5.067 0-4.57 3.719-8.289 8.289-8.289 4.57 0 8.289 3.719 8.289 8.289 0 4.57-3.719 8.289-8.289 8.289zm4.544-6.195c-.249-.125-1.473-.727-1.701-.81-.229-.083-.395-.125-.561.125-.166.249-.644.81-.789.977-.145.166-.291.187-.54.062-.249-.125-1.052-.388-2.003-1.237-.741-.661-1.241-1.477-1.386-1.726-.145-.249-.015-.383.109-.507.112-.112.249-.291.374-.436.125-.145.166-.249.249-.415.083-.166.042-.311-.021-.436-.062-.125-.561-1.35-.769-1.85-.202-.487-.408-.42-.561-.428l-.478-.008c-.166 0-.436.062-.664.311-.229.249-.873.853-.873 2.079s.894 2.41 1.019 2.576c.125.166 1.758 2.684 4.258 3.764.595.257 1.06.41 1.423.526.598.19 1.142.163 1.572.099.479-.071 1.473-.602 1.681-1.184.208-.582.208-1.08.145-1.184-.062-.104-.229-.166-.478-.291z"/></svg>
+          <span>WhatsApp +91 81712 42786</span>
+        </a>
+        <a href="index.html#inquiry" class="btn btn-secondary" style="border-color:#ffffff; color:#ffffff;">Full Inquiry Form</a>
+      </div>
+    </div>
+  </section>
+  <!-- ========================================================================
+       GLOBAL FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      
+      <div class="footer-columns">
+        <div>
+          <div class="brand-logo" style="margin-bottom: 1.25rem;">
+            <div class="brand-symbol"></div>
+            <div class="brand-text">
+              <span class="brand-title" style="color: #ffffff;">DURO</span>
+              <span class="brand-sub">WINDOWS &amp; DOORS</span>
+            </div>
+          </div>
+          <p style="color: #838e9a; font-size: 0.875rem; max-width: 320px; line-height: 1.65;">
+            Architectural fenestration and glazing systems—specializing in uPVC Doors &amp; Windows, System Aluminium (25mm, 29mm, 41mm, Ultra Slim, Casement &amp; Lift-Slide), Glass Partitions, Glazing, Shower Cubicles, and Railings.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-section-title">Doors &amp; Windows</h4>
+          <ul class="footer-nav-list">
+            <li><a href="upvc-systems.html">uPVC (Sliding, Casement, Doors)</a></li>
+            <li><a href="aluminium-sliding.html">Aluminium Sliding (25/29/41/Slim)</a></li>
+            <li><a href="aluminium-casement.html">Aluminium Casement (40/50/60mm)</a></li>
+            <li><a href="aluminium-minimal-slide.html">Minimal Slide &amp; Ultra Slim</a></li>
+            <li><a href="aluminium-lift-slide.html">Lift &amp; Slide Systems</a></li>
+            <li><a href="aluminium-doors.html">Aluminium &amp; Slide-Fold Doors</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-section-title">Architectural Services</h4>
+          <ul class="footer-nav-list">
+            <li><a href="glass-partitions.html">Glass Partitions</a></li>
+            <li><a href="glazing.html">Structural &amp; Facade Glazing</a></li>
+            <li><a href="shower-cubicles.html">Shower Cubicles</a></li>
+            <li><a href="railings.html">Architectural Glass Railings</a></li>
+            <li><a href="index.html#recent-projects">Recent Projects</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-section-title">Direct Contact</h4>
+          <p style="color: #838e9a; font-size: 0.875rem; line-height: 1.75; margin-bottom: 1rem;">
+            DURO Windows &amp; Doors<br>
+            Direct Consultation: <a href="tel:+919897887139" style="color: #e5ece8;">+91 98978 87139</a><br>
+            Instant WhatsApp: <a href="https://wa.me/918171242786" target="_blank" rel="noopener noreferrer" style="color: #6ce48c;">+91 81712 42786</a><br>
+            Location: <a href="https://www.google.com/maps?q=29.178303,79.501133" target="_blank" rel="noopener noreferrer" style="color: #e5ece8;">29.178303, 79.501133</a><br>
+            Email: specification@durowindows.com
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <div>
+          © 2026 DURO WINDOWS &amp; DOORS. All rights reserved. Architectural Fenestration.
+        </div>
+        <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+          <a href="upvc-systems.html">uPVC Systems</a>
+          <a href="aluminium-sliding.html">System Aluminium</a>
+          <a href="index.html#inquiry">Consultation</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Persistent Floating WhatsApp Action -->
+  <a href="https://wa.me/918171242786" class="floating-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp with DURO Windows &amp; Doors">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12.031 2C6.505 2 2.016 6.488 2.016 12.016c0 1.956.565 3.782 1.542 5.328L2 22l4.832-1.523c1.479.882 3.208 1.393 5.199 1.393 5.526 0 10.016-4.488 10.016-10.016C22.047 6.488 17.557 2 12.031 2zm0 18.232c-1.745 0-3.364-.492-4.739-1.344l-.34-.211-2.869.904.918-2.793-.231-.365c-.947-1.492-1.46-3.236-1.46-5.067 0-4.57 3.719-8.289 8.289-8.289 4.57 0 8.289 3.719 8.289 8.289 0 4.57-3.719 8.289-8.289 8.289zm4.544-6.195c-.249-.125-1.473-.727-1.701-.81-.229-.083-.395-.125-.561.125-.166.249-.644.81-.789.977-.145.166-.291.187-.54.062-.249-.125-1.052-.388-2.003-1.237-.741-.661-1.241-1.477-1.386-1.726-.145-.249-.015-.383.109-.507.112-.112.249-.291.374-.436.125-.145.166-.249.249-.415.083-.166.042-.311-.021-.436-.062-.125-.561-1.35-.769-1.85-.202-.487-.408-.42-.561-.428l-.478-.008c-.166 0-.436.062-.664.311-.229.249-.873.853-.873 2.079s.894 2.41 1.019 2.576c.125.166 1.758 2.684 4.258 3.764.595.257 1.06.41 1.423.526.598.19 1.142.163 1.572.099.479-.071 1.473-.602 1.681-1.184.208-.582.208-1.08.145-1.184-.062-.104-.229-.166-.478-.291z"/>
+    </svg>
+  </a>
+
+  <button id="backToTop" class="back-to-top" aria-label="Back to Top">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>

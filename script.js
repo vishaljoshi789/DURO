@@ -1,6 +1,6 @@
 /**
  * DURO WINDOWS & DOORS - Architectural Fenestration
- * Client Interactions, Animations, Technical Catalogue Tabs, Responsive Drawer & Form Handlers
+ * Multi-Page Navigation, Mobile Accordion Drawer, Reveal Engine, Technical Tabs & Inquiry Dispatch
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -17,11 +17,31 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', handleHeaderScroll, { passive: true });
   handleHeaderScroll();
 
-  // 2. Mobile Navigation Drawer Toggle
+  // 2. Desktop Dropdown Accessibility / Touch Support
+  const dropdownWraps = document.querySelectorAll('.nav-dropdown-wrap');
+  dropdownWraps.forEach(wrap => {
+    const trigger = wrap.querySelector('.nav-dropdown-trigger');
+    if (trigger) {
+      trigger.addEventListener('click', (e) => {
+        if (trigger.getAttribute('href') === '#') {
+          e.preventDefault();
+          wrap.classList.toggle('open');
+        }
+      });
+    }
+  });
+  document.addEventListener('click', (e) => {
+    dropdownWraps.forEach(wrap => {
+      if (!wrap.contains(e.target)) {
+        wrap.classList.remove('open');
+      }
+    });
+  });
+
+  // 3. Mobile Navigation Drawer & Accordion Tree (Taqa-inspired)
   const mobileToggleBtn = document.getElementById('mobileMenuBtn');
   const mobileCloseBtn = document.getElementById('mobileCloseBtn');
   const mobileDrawer = document.getElementById('mobileDrawer');
-  const mobileLinks = document.querySelectorAll('.mobile-nav-links a');
 
   function openMobileMenu() {
     mobileDrawer?.classList.add('open');
@@ -43,11 +63,38 @@ document.addEventListener('DOMContentLoaded', () => {
     mobileCloseBtn.addEventListener('click', closeMobileMenu);
   }
 
-  mobileLinks.forEach(link => {
+  mobileDrawer?.addEventListener('click', (e) => {
+    if (e.target === mobileDrawer) {
+      closeMobileMenu();
+    }
+  });
+
+  // Level-1 Mobile Accordion Toggle (e.g. PRODUCTS)
+  document.querySelectorAll('.mobile-acc-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const parentItem = btn.closest('.mobile-acc-item');
+      const isOpen = parentItem?.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      btn.textContent = isOpen ? '⌃' : '⌄';
+    });
+  });
+
+  // Level-2 Mobile Accordion Toggle (e.g. Doors & Windows -> uPVC / System Aluminium)
+  document.querySelectorAll('.mobile-sub-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const parentItem = btn.closest('.mobile-sub-item');
+      const isOpen = parentItem?.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      btn.textContent = isOpen ? '‹' : '›';
+    });
+  });
+
+  // Close drawer when navigating via any actual link inside drawer
+  document.querySelectorAll('.mobile-drawer a[href]:not([href="#"])').forEach(link => {
     link.addEventListener('click', closeMobileMenu);
   });
 
-  // 3. Back to Top Button
+  // 4. Back to Top Button
   const backToTopBtn = document.getElementById('backToTop');
   if (backToTopBtn) {
     window.addEventListener('scroll', () => {
@@ -63,44 +110,46 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 4. Safe Scroll Reveal Engine (Never leaves jumped/scrolled elements hidden)
+  // 5. Safe Scroll Reveal Engine (Never leaves jumped/scrolled elements hidden)
   const revealElements = Array.from(document.querySelectorAll('.reveal-up, .reveal-fade'));
-  document.documentElement.classList.add('reveal-ready');
+  if (revealElements.length > 0) {
+    document.documentElement.classList.add('reveal-ready');
 
-  function revealVisibleElements() {
-    const thresholdY = window.innerHeight + 140;
-    revealElements.forEach(el => {
-      if (el.classList.contains('is-visible')) return;
-      const rect = el.getBoundingClientRect();
-      if (rect.top <= thresholdY) {
-        el.classList.add('is-visible');
-      }
-    });
-  }
-
-  if ('IntersectionObserver' in window) {
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
+    function revealVisibleElements() {
+      const thresholdY = window.innerHeight + 140;
+      revealElements.forEach(el => {
+        if (el.classList.contains('is-visible')) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= thresholdY) {
+          el.classList.add('is-visible');
         }
       });
-    }, {
-      root: null,
-      threshold: 0.01,
-      rootMargin: '120px 0px 140px 0px'
-    });
+    }
 
-    revealElements.forEach(el => revealObserver.observe(el));
-    window.addEventListener('scroll', revealVisibleElements, { passive: true });
-    window.addEventListener('hashchange', () => setTimeout(revealVisibleElements, 60));
-    revealVisibleElements();
-  } else {
-    revealElements.forEach(el => el.classList.add('is-visible'));
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        root: null,
+        threshold: 0.01,
+        rootMargin: '120px 0px 140px 0px'
+      });
+
+      revealElements.forEach(el => revealObserver.observe(el));
+      window.addEventListener('scroll', revealVisibleElements, { passive: true });
+      window.addEventListener('hashchange', () => setTimeout(revealVisibleElements, 60));
+      revealVisibleElements();
+    } else {
+      revealElements.forEach(el => el.classList.add('is-visible'));
+    }
   }
 
-  // 5. Animated Number Counters
+  // 6. Animated Number Counters
   const counterElements = document.querySelectorAll('.counter[data-target]');
   let countersAnimated = false;
 
@@ -143,12 +192,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const heroMetrics = document.querySelector('.hero-metrics');
     if (heroMetrics) {
       counterObserver.observe(heroMetrics);
+    } else {
+      animateCounters();
     }
-  } else {
+  } else if (counterElements.length > 0) {
     animateCounters();
   }
 
-  // 6. System Aluminium Technical Catalogue Section Switcher
+  // 7. Technical Catalogue Tabs (System Aluminium / Series Sheets)
   const techTabBtns = document.querySelectorAll('.tech-tab-btn[data-tech-target]');
   const techPanels = document.querySelectorAll('.tech-panel');
 
@@ -175,7 +226,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 7. Contact Form Submission & Instant WhatsApp Notification Handlers
+  // 8. Contact Form Submission & Instant WhatsApp Notification Handlers
   const inquiryForm = document.getElementById('projectInquiryForm');
   const sendWhatsAppBtn = document.getElementById('sendWhatsAppBtn');
   const formStatus = document.getElementById('formStatusMsg');
@@ -188,12 +239,11 @@ document.addEventListener('DOMContentLoaded', () => {
       phone: document.getElementById('clientPhone')?.value.trim() || 'Not provided',
       city: document.getElementById('clientCity')?.value.trim() || 'Not specified',
       stage: document.getElementById('clientStage')?.value || 'Design Stage',
-      product: document.querySelector('input[name="productInterest"]:checked')?.value || 'uPVC & Aluminium',
+      product: document.querySelector('input[name="productInterest"]:checked')?.value || 'uPVC & System Aluminium',
       message: document.getElementById('projectScope')?.value.trim() || 'General fenestration proposal request'
     };
   }
 
-  // A. Instant WhatsApp Dispatch (+91 8171242786)
   if (sendWhatsAppBtn) {
     sendWhatsAppBtn.addEventListener('click', () => {
       const data = getFormData();
@@ -214,7 +264,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // B. Standard Form Submission Handler (Supports Web3Forms / Simulated Dispatch)
   if (inquiryForm) {
     inquiryForm.addEventListener('submit', async (e) => {
       const accessKeyInput = inquiryForm.querySelector('input[name="access_key"]');
