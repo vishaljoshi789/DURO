@@ -1738,6 +1738,176 @@ button {
   }
 }
 
+/* Elevated Architectural Project Cards (Our Projects) */
+.duro-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.duro-project-card {
+  background-color: #ffffff;
+  border: 1px solid #dde3de;
+  border-top: 3px solid var(--color-deep-forest);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(15, 56, 44, 0.05);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.duro-project-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-primary);
+  border-top-color: var(--color-primary);
+  box-shadow: 0 22px 46px rgba(15, 56, 44, 0.12);
+}
+
+.duro-project-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: #11161d;
+}
+
+.duro-project-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.duro-project-card:hover .duro-project-media img {
+  transform: scale(1.05);
+}
+
+.duro-project-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(14, 20, 18, 0.72) 0%, rgba(14, 20, 18, 0.08) 45%, rgba(14, 20, 18, 0) 100%);
+  pointer-events: none;
+}
+
+.duro-project-tag {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  background-color: rgba(17, 22, 29, 0.88);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.65rem;
+  border-left: 2px solid var(--color-primary);
+}
+
+.duro-project-location {
+  position: absolute;
+  bottom: 0.85rem;
+  left: 1rem;
+  right: 1rem;
+  color: #e6efe9;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+.duro-project-body {
+  padding: 1.5rem 1.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.duro-project-title {
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  font-weight: 600;
+  color: var(--color-dark);
+  line-height: 1.28;
+  margin-bottom: 0.55rem;
+}
+
+.duro-project-desc {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+  flex-grow: 1;
+}
+
+.duro-project-specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  background-color: var(--color-bg-subtle);
+  border: 1px solid #e7ece8;
+  margin-bottom: 1.15rem;
+}
+
+.duro-spec-lbl {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-light);
+}
+
+.duro-spec-val {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-dark);
+  margin-top: 0.15rem;
+}
+
+.duro-project-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0.85rem;
+  border-top: 1px solid #e7ece8;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.duro-project-card:hover .duro-project-footer span:last-child {
+  transform: translateX(4px);
+}
+
+.duro-project-footer span:last-child {
+  transition: transform 0.2s ease;
+}
+
+@media (max-width: 1080px) {
+  .duro-projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .duro-projects-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+}
+
 /* Sub-page Breadcrumb & Series Detail Layout */
 .page-breadcrumb-bar {
   background-color: var(--color-bg-subtle);
