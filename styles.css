@@ -1953,17 +1953,20 @@ button {
 .topology-item {
   flex: 1 1 140px;
   max-width: 170px;
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   padding: 0.85rem 0.5rem;
   border-radius: 6px;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
 }
 
-.topology-item:hover {
-  transform: translateY(-3px);
+.topology-item:hover,
+.topology-item:focus-visible {
+  z-index: 2;
+  transform: translateY(-4px);
   background-color: rgba(255, 255, 255, 0.06);
 }
 
@@ -1979,13 +1982,14 @@ button {
   justify-content: center;
   margin-bottom: 0.8rem;
   overflow: hidden;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  transition: border-color 0.25s ease, box-shadow 0.28s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.topology-item:hover .topology-circle {
+.topology-item:hover .topology-circle,
+.topology-item:focus-visible .topology-circle {
   border-color: #6ce48c;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35), 0 0 0 4px rgba(108, 228, 140, 0.22);
-  transform: scale(1.06);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42), 0 0 0 5px rgba(108, 228, 140, 0.26);
+  transform: scale(1.22) translateY(-4px);
 }
 
 .topology-svg {
@@ -1993,6 +1997,12 @@ button {
   height: 50px;
   color: #13222b;
   display: block;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.topology-item:hover .topology-svg,
+.topology-item:focus-visible .topology-svg {
+  transform: scale(1.08);
 }
 
 .topology-name {
