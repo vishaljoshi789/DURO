@@ -298,11 +298,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 9. Cross-Browser 60fps SVG Topology Animations (Casement, Sliding, Top Hung, Slide & Fold, Fixed)
+  // 9. Cross-Browser 60fps SVG Topology Animations (3D Charcoal Hollow-Glass Frames)
   const topoCaseL = document.getElementById('topoCaseL');
   const topoCaseR = document.getElementById('topoCaseR');
-  const topoCaseHandleL = document.getElementById('topoCaseHandleL');
-  const topoCaseHandleR = document.getElementById('topoCaseHandleR');
+  const topoCaseHandle = document.getElementById('topoCaseHandle');
   const topoSlideSash = document.getElementById('topoSlideSash');
   const topoTopHungSash = document.getElementById('topoTopHungSash');
   const topoTopHungHandle = document.getElementById('topoTopHungHandle');
@@ -312,6 +311,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const topoFold2 = document.getElementById('topoFold2');
   const topoFold3 = document.getElementById('topoFold3');
   const topoFold4 = document.getElementById('topoFold4');
+  const topoFold5 = document.getElementById('topoFold5');
+  const topoFold6 = document.getElementById('topoFold6');
   const topoFixedSheen1 = document.getElementById('topoFixedSheen1');
   const topoFixedSheen2 = document.getElementById('topoFixedSheen2');
 
@@ -330,53 +331,74 @@ document.addEventListener('DOMContentLoaded', () => {
       return 0.5 + 0.5 * Math.cos(Math.PI * u);
     }
 
+    function hollowQuadPath(xL, yLT, yLB, xR, yRT, yRB, padX, padY) {
+      const w = xR - xL;
+      const px = Math.min(padX, w * 0.34);
+      const tL = px / Math.max(w, 0.01);
+      const tR = 1 - tL;
+      const ixL = xL + px;
+      const ixR = xR - px;
+      const iyLT = yLT + (yRT - yLT) * tL + padY;
+      const iyLB = yLB + (yRB - yLB) * tL - padY;
+      const iyRT = yLT + (yRT - yLT) * tR + padY;
+      const iyRB = yLB + (yRB - yLB) * tR - padY;
+      return `M${xL.toFixed(1)},${yLT.toFixed(1)} L${xR.toFixed(1)},${yRT.toFixed(1)} L${xR.toFixed(1)},${yRB.toFixed(1)} L${xL.toFixed(1)},${yLB.toFixed(1)} Z ` +
+             `M${ixL.toFixed(1)},${iyLT.toFixed(1)} L${ixL.toFixed(1)},${iyLB.toFixed(1)} L${ixR.toFixed(1)},${iyRB.toFixed(1)} L${ixR.toFixed(1)},${iyRT.toFixed(1)} Z`;
+    }
+
     function animateTopologies(now) {
       const elapsed = now - startMs;
 
-      // 1. Casement: both leaves swing inward/outward in crisp 3D perspective
-      const c = smoothWave(elapsed, 3000, 0.12);
-      const lx = 39 - c * 15;
+      // 1. Casement: hollow charcoal sashes swing open in 3D perspective
+      const c = smoothWave(elapsed, 3000, 0.14);
+      const lx = 40 - c * 16; // 40 -> 24
       const lyOff = c * 7.5;
-      topoCaseL.setAttribute('points', `16,16 ${lx.toFixed(1)},${(16 + lyOff).toFixed(1)} ${lx.toFixed(1)},${(64 - lyOff).toFixed(1)} 16,64`);
-      const rx = 41 + c * 15;
-      topoCaseR.setAttribute('points', `${rx.toFixed(1)},${(16 + lyOff).toFixed(1)} 64,16 64,64 ${rx.toFixed(1)},${(64 - lyOff).toFixed(1)}`);
-      topoCaseHandleL?.setAttribute('cx', (lx - 3).toFixed(1));
-      topoCaseHandleR?.setAttribute('cx', (rx + 3).toFixed(1));
+      topoCaseL.setAttribute('d', hollowQuadPath(15, 14, 66, lx, 14 + lyOff, 66 - lyOff, 4.3, 4.3));
+      const rx = 40 + c * 16; // 40 -> 56
+      topoCaseR.setAttribute('d', hollowQuadPath(rx, 14 + lyOff, 66 - lyOff, 65, 14, 66, 4.3, 4.3));
+      topoCaseHandle?.setAttribute('x', (lx - 1.8).toFixed(1));
 
-      // 2. Sliding: right sash glides left across the fixed panel
-      const s = smoothWave(elapsed + 300, 2800, 0.12);
-      const slideDx = -s * 23;
+      // 2. Sliding: front charcoal sash glides smoothly across rear sash
+      const s = smoothWave(elapsed + 300, 2800, 0.14);
+      const slideDx = -s * 24;
       topoSlideSash.setAttribute('transform', `translate(${slideDx.toFixed(2)}, 0)`);
 
-      // 3. Top Hung: bottom edge swings outward & up/flared from top hinge
-      const th = smoothWave(elapsed + 600, 3000, 0.12);
-      const botY = 61 - th * 14;
-      const flare = th * 6;
-      topoTopHungSash.setAttribute('points', `18,17 62,17 ${(62 + flare).toFixed(1)},${botY.toFixed(1)} ${(18 - flare).toFixed(1)},${botY.toFixed(1)}`);
-      topoTopHungHandle?.setAttribute('y1', (botY - 3.5).toFixed(1));
-      topoTopHungHandle?.setAttribute('y2', (botY - 3.5).toFixed(1));
-      topoStayL?.setAttribute('x2', (18 - flare).toFixed(1));
+      // 3. Top Hung: hollow charcoal sash pivots outward from top rail
+      const th = smoothWave(elapsed + 600, 3000, 0.14);
+      const botY = 65 - th * 16;
+      const flare = th * 5.5;
+      const ixL = 16 - flare + 4.3;
+      const ixR = 64 + flare - 4.3;
+      topoTopHungSash.setAttribute(
+        'd',
+        `M16,15 H64 L${(64 + flare).toFixed(1)},${botY.toFixed(1)} L${(16 - flare).toFixed(1)},${botY.toFixed(1)} Z ` +
+        `M20.3,19.3 L${ixL.toFixed(1)},${(botY - 4.3).toFixed(1)} L${ixR.toFixed(1)},${(botY - 4.3).toFixed(1)} L59.7,19.3 Z`
+      );
+      topoTopHungHandle?.setAttribute('y', (botY - 3.3).toFixed(1));
+      topoStayL?.setAttribute('x2', (16 - flare).toFixed(1));
       topoStayL?.setAttribute('y2', botY.toFixed(1));
-      topoStayR?.setAttribute('x2', (62 + flare).toFixed(1));
+      topoStayR?.setAttribute('x2', (64 + flare).toFixed(1));
       topoStayR?.setAttribute('y2', botY.toFixed(1));
 
-      // 4. Slide and Fold: 4 accordion leaves fold to left jamb (x=13)
-      const f = smoothWave(elapsed + 900, 3400, 0.12);
-      const leafW = 13.5 * (1 - f * 0.72);
+      // 4. Slide and Fold: 6 hollow charcoal leaves fold like an accordion to left jamb
+      const f = smoothWave(elapsed + 900, 3400, 0.14);
+      const leafW = (64 / 6) * (1 - f * 0.74);
       const peakY = f * 4.5;
-      const x0 = 13;
-      const x1 = x0 + leafW;
-      const x2 = x1 + leafW;
-      const x3 = x2 + leafW;
-      const x4 = x3 + leafW;
-      topoFold1.setAttribute('points', `${x0.toFixed(1)},21 ${x1.toFixed(1)},${(21 - peakY).toFixed(1)} ${x1.toFixed(1)},${(59 + peakY).toFixed(1)} ${x0.toFixed(1)},59`);
-      topoFold2.setAttribute('points', `${x1.toFixed(1)},${(21 - peakY).toFixed(1)} ${x2.toFixed(1)},21 ${x2.toFixed(1)},59 ${x1.toFixed(1)},${(59 + peakY).toFixed(1)}`);
-      topoFold3.setAttribute('points', `${x2.toFixed(1)},21 ${x3.toFixed(1)},${(21 - peakY).toFixed(1)} ${x3.toFixed(1)},${(59 + peakY).toFixed(1)} ${x2.toFixed(1)},59`);
-      topoFold4.setAttribute('points', `${x3.toFixed(1)},${(21 - peakY).toFixed(1)} ${x4.toFixed(1)},21 ${x4.toFixed(1)},59 ${x3.toFixed(1)},${(59 + peakY).toFixed(1)}`);
+      const xs = [8, 8 + leafW, 8 + leafW * 2, 8 + leafW * 3, 8 + leafW * 4, 8 + leafW * 5, 8 + leafW * 6];
+      const folds = [topoFold1, topoFold2, topoFold3, topoFold4, topoFold5, topoFold6];
+      folds.forEach((el, idx) => {
+        if (!el) return;
+        const even = idx % 2 === 0;
+        const yLT = even ? 24 : 24 - peakY;
+        const yLB = even ? 56 : 56 + peakY;
+        const yRT = even ? 24 - peakY : 24;
+        const yRB = even ? 56 + peakY : 56;
+        el.setAttribute('d', hollowQuadPath(xs[idx], yLT, yLB, xs[idx + 1], yRT, yRB, 2.0, 2.2));
+      });
 
-      // 5. Fixed: diagonal daylight reflection sweep across glass
+      // 5. Fixed: diagonal crisp glass sheen sweep
       const fx = ((elapsed % 2600) / 2600);
-      const sheenX = -10 + fx * 82;
+      const sheenX = -10 + fx * 86;
       topoFixedSheen1.setAttribute('transform', `translate(${sheenX.toFixed(1)}, 0)`);
       topoFixedSheen2?.setAttribute('transform', `translate(${sheenX.toFixed(1)}, 0)`);
 

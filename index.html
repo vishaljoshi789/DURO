@@ -452,32 +452,44 @@
       </div>
 
       <div class="topology-grid">
-        <!-- 01. Casement -->
+        <!-- 01. Casement (3D Charcoal Bevelled Dual-Sash) -->
         <a href="aluminium-casement.html" class="topology-item" data-topo="casement">
           <div class="topology-circle" aria-hidden="true">
             <svg class="topology-svg" viewBox="0 0 80 80" fill="none">
-              <rect x="13" y="13" width="54" height="54" fill="#1b302a" stroke="#13222b" stroke-width="2.5"/>
-              <line x1="40" y1="13" x2="40" y2="67" stroke="#47665c" stroke-width="1.2" stroke-dasharray="2 2"/>
-              <polygon id="topoCaseL" points="16,16 39,16 39,64 16,64" fill="#eaf4ee" stroke="#13222b" stroke-width="2" stroke-linejoin="round"/>
-              <polygon id="topoCaseR" points="41,16 64,16 64,64 41,64" fill="#eaf4ee" stroke="#13222b" stroke-width="2" stroke-linejoin="round"/>
-              <circle id="topoCaseHandleL" cx="35" cy="40" r="1.8" fill="#289643"/>
-              <circle id="topoCaseHandleR" cx="45" cy="40" r="1.8" fill="#289643"/>
+              <defs>
+                <linearGradient id="aluCharcoal" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#3b4248"/>
+                  <stop offset="100%" stop-color="#23282c"/>
+                </linearGradient>
+              </defs>
+              <!-- Outer Charcoal Frame (hollow) -->
+              <path d="M11,10 H69 V70 H11 Z M15,14 V66 H65 V14 Z" fill="url(#aluCharcoal)" fill-rule="evenodd"/>
+              <rect x="15" y="14" width="50" height="52" fill="none" stroke="#15181b" stroke-width="1"/>
+              <!-- Animated Left & Right Hollow Charcoal Sashes -->
+              <path id="topoCaseL" d="M15,14 H40 V66 H15 Z M19.5,18.5 V61.5 H35.5 V18.5 Z" fill="#32383e" fill-rule="evenodd" stroke="#1c2024" stroke-width="0.6"/>
+              <path id="topoCaseR" d="M40,14 H65 V66 H40 Z M44.5,18.5 V61.5 H60.5 V18.5 Z" fill="#32383e" fill-rule="evenodd" stroke="#1c2024" stroke-width="0.6"/>
+              <!-- Metallic Center Handle -->
+              <rect id="topoCaseHandle" x="38.2" y="38" width="1.8" height="6.5" rx="0.6" fill="#a8afb5" stroke="#1c2024" stroke-width="0.4"/>
             </svg>
           </div>
           <h3 class="topology-name">Casement</h3>
           <p class="topology-caption">Side-hung inward &amp; outward sashes</p>
         </a>
 
-        <!-- 02. Sliding -->
+        <!-- 02. Sliding (3D Charcoal 2-Track Sash Glide) -->
         <a href="aluminium-sliding.html" class="topology-item" data-topo="sliding">
           <div class="topology-circle" aria-hidden="true">
             <svg class="topology-svg" viewBox="0 0 80 80" fill="none">
-              <rect x="11" y="15" width="58" height="50" fill="#1b302a" stroke="#13222b" stroke-width="2.5"/>
-              <rect x="14" y="18" width="27" height="44" fill="#dcece2" stroke="#13222b" stroke-width="1.6"/>
+              <!-- Outer Charcoal Track Frame -->
+              <path d="M9,9 H71 V71 H9 Z M13,13 V67 H67 V13 Z" fill="#23282c" fill-rule="evenodd"/>
+              <rect x="13" y="13" width="54" height="54" fill="none" stroke="#121518" stroke-width="1.2"/>
+              <!-- Rear Fixed Left Sash -->
+              <path d="M13,13 H42 V67 H13 Z M17.5,17.5 V62.5 H37.5 V17.5 Z" fill="#2f353b" fill-rule="evenodd" stroke="#171a1d" stroke-width="0.6"/>
+              <rect x="14.5" y="37.5" width="1.8" height="6.5" rx="0.6" fill="#7c8288"/>
+              <!-- Front Animated Sliding Right Sash -->
               <g id="topoSlideSash">
-                <rect x="39" y="18" width="27" height="44" fill="#f3f9f5" stroke="#13222b" stroke-width="2"/>
-                <line x1="44" y1="35" x2="44" y2="45" stroke="#289643" stroke-width="2.2" stroke-linecap="round"/>
-                <path d="M58 40 H49 M52 37 L49 40 L52 43" stroke="#289643" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M38,13 H67 V67 H38 Z M42.5,17.5 V62.5 H62.5 V17.5 Z" fill="#3a4147" fill-rule="evenodd" stroke="#171a1d" stroke-width="0.7"/>
+                <rect x="63.6" y="37.5" width="1.8" height="6.5" rx="0.6" fill="#b3bac0"/>
               </g>
             </svg>
           </div>
@@ -485,55 +497,66 @@
           <p class="topology-caption">2-track &amp; 3-track horizontal glide</p>
         </a>
 
-        <!-- 03. Top Hung -->
+        <!-- 03. Top Hung (3D Charcoal Top-Pivoted Tilt) -->
         <a href="upvc-systems.html#casement" class="topology-item" data-topo="tophung">
           <div class="topology-circle" aria-hidden="true">
             <svg class="topology-svg" viewBox="0 0 80 80" fill="none">
-              <rect x="15" y="14" width="50" height="50" fill="#1b302a" stroke="#13222b" stroke-width="2.5"/>
-              <line id="topoStayL" x1="18" y1="17" x2="18" y2="61" stroke="#6ce48c" stroke-width="1.6"/>
-              <line id="topoStayR" x1="62" y1="17" x2="62" y2="61" stroke="#6ce48c" stroke-width="1.6"/>
-              <polygon id="topoTopHungSash" points="18,17 62,17 62,61 18,61" fill="#eaf4ee" stroke="#13222b" stroke-width="2" stroke-linejoin="round"/>
-              <line id="topoTopHungHandle" x1="35" y1="57" x2="45" y2="57" stroke="#289643" stroke-width="2.2" stroke-linecap="round"/>
+              <!-- Outer Charcoal Frame -->
+              <path d="M12,11 H68 V69 H12 Z M16,15 V65 H64 V15 Z" fill="#252a2e" fill-rule="evenodd"/>
+              <rect x="16" y="15" width="48" height="50" fill="none" stroke="#14171a" stroke-width="1"/>
+              <!-- Subtle Metallic Friction Stays -->
+              <line id="topoStayL" x1="16" y1="22" x2="16" y2="65" stroke="#8a9299" stroke-width="1.2"/>
+              <line id="topoStayR" x1="64" y1="22" x2="64" y2="65" stroke="#8a9299" stroke-width="1.2"/>
+              <!-- Animated Hollow Charcoal Top-Hung Sash -->
+              <path id="topoTopHungSash" d="M16,15 H64 V65 H16 Z M20.5,19.5 V60.5 H59.5 V19.5 Z" fill="#363d43" fill-rule="evenodd" stroke="#171a1d" stroke-width="0.7"/>
+              <rect id="topoTopHungHandle" x="37" y="61.6" width="6" height="1.8" rx="0.6" fill="#b3bac0"/>
             </svg>
           </div>
           <h3 class="topology-name">Top Hung</h3>
           <p class="topology-caption">Top-pivoted rain-safe vent</p>
         </a>
 
-        <!-- 04. Slide and Fold -->
+        <!-- 04. Slide and Fold (3D Charcoal 6-Leaf Bi-Fold) -->
         <a href="aluminium-doors.html#slide-fold" class="topology-item" data-topo="slidefold">
           <div class="topology-circle" aria-hidden="true">
             <svg class="topology-svg" viewBox="0 0 80 80" fill="none">
-              <rect x="10" y="18" width="60" height="44" fill="#1b302a" stroke="#13222b" stroke-width="2.5"/>
-              <polygon id="topoFold1" points="13,21 26.5,21 26.5,59 13,59" fill="#eef6f1" stroke="#13222b" stroke-width="1.7" stroke-linejoin="round"/>
-              <polygon id="topoFold2" points="26.5,21 40,21 40,59 26.5,59" fill="#d7eadf" stroke="#13222b" stroke-width="1.7" stroke-linejoin="round"/>
-              <polygon id="topoFold3" points="40,21 53.5,21 53.5,59 40,59" fill="#eef6f1" stroke="#13222b" stroke-width="1.7" stroke-linejoin="round"/>
-              <polygon id="topoFold4" points="53.5,21 67,21 67,59 53.5,59" fill="#d7eadf" stroke="#13222b" stroke-width="1.7" stroke-linejoin="round"/>
+              <!-- Wide Charcoal Outer Frame (matching 3rd uploaded icon) -->
+              <path d="M5,21 H75 V59 H5 Z M8,24 V56 H72 V24 Z" fill="#24292d" fill-rule="evenodd"/>
+              <!-- 6 Animated Hollow Charcoal Folding Leaves -->
+              <path id="topoFold1" d="M8,24 H18.6 V56 H8 Z M10,26 V54 H16.6 V26 Z" fill="#353b41" fill-rule="evenodd" stroke="#181b1e" stroke-width="0.4"/>
+              <path id="topoFold2" d="M18.6,24 H29.3 V56 H18.6 Z M20.6,26 V54 H27.3 V26 Z" fill="#2d3338" fill-rule="evenodd" stroke="#181b1e" stroke-width="0.4"/>
+              <path id="topoFold3" d="M29.3,24 H40 V56 H29.3 Z M31.3,26 V54 H38 V26 Z" fill="#353b41" fill-rule="evenodd" stroke="#181b1e" stroke-width="0.4"/>
+              <path id="topoFold4" d="M40,24 H50.6 V56 H40 Z M42,26 V54 H48.6 V26 Z" fill="#2d3338" fill-rule="evenodd" stroke="#181b1e" stroke-width="0.4"/>
+              <path id="topoFold5" d="M50.6,24 H61.3 V56 H50.6 Z M52.6,26 V54 H59.3 V26 Z" fill="#353b41" fill-rule="evenodd" stroke="#181b1e" stroke-width="0.4"/>
+              <path id="topoFold6" d="M61.3,24 H72 V56 H61.3 Z M63.3,26 V54 H70 V26 Z" fill="#2d3338" fill-rule="evenodd" stroke="#181b1e" stroke-width="0.4"/>
             </svg>
           </div>
           <h3 class="topology-name">Slide and Fold</h3>
-          <p class="topology-caption">Accordion folding clear spans</p>
+          <p class="topology-caption">Multi-leaf folding clear spans</p>
         </a>
 
-        <!-- 05. Fixed -->
+        <!-- 05. Fixed (3D Charcoal Picture Frame + Subtle Sheen) -->
         <a href="glazing.html" class="topology-item" data-topo="fixed">
           <div class="topology-circle" aria-hidden="true">
             <svg class="topology-svg" viewBox="0 0 80 80" fill="none">
               <defs>
                 <clipPath id="fixedGlassClip">
-                  <rect x="17" y="17" width="46" height="46"/>
+                  <rect x="16" y="15" width="48" height="50"/>
                 </clipPath>
               </defs>
-              <rect x="13" y="13" width="54" height="54" fill="#e6f2eb" stroke="#13222b" stroke-width="2.5"/>
-              <rect x="17" y="17" width="46" height="46" fill="#edf6f0" stroke="#7c8b82" stroke-width="1.4"/>
-              <rect x="17" y="17" width="6" height="2.2" fill="#289643"/>
-              <rect x="57" y="17" width="6" height="2.2" fill="#289643"/>
-              <rect x="17" y="60.8" width="6" height="2.2" fill="#289643"/>
-              <rect x="57" y="60.8" width="6" height="2.2" fill="#289643"/>
+              <!-- Clear glass reflection inside frame -->
               <g clip-path="url(#fixedGlassClip)">
-                <polygon id="topoFixedSheen1" points="10,17 22,17 6,63 -6,63" fill="#ffffff" fill-opacity="0.9"/>
-                <polygon id="topoFixedSheen2" points="25,17 30,17 14,63 9,63" fill="#289643" fill-opacity="0.22"/>
+                <polygon id="topoFixedSheen1" points="6,15 18,15 2,65 -10,65" fill="#d9e4dd" fill-opacity="0.65"/>
+                <polygon id="topoFixedSheen2" points="21,15 26,15 10,65 5,65" fill="#289643" fill-opacity="0.16"/>
               </g>
+              <!-- Heavy Charcoal Picture Frame -->
+              <path d="M11,10 H69 V70 H11 Z M16,15 V65 H64 V15 Z" fill="#2e343a" fill-rule="evenodd"/>
+              <rect x="16" y="15" width="48" height="50" fill="none" stroke="#16191c" stroke-width="1"/>
+              <!-- Mitered Corner Joinery Lines -->
+              <line x1="11" y1="10" x2="16" y2="15" stroke="#1a1e22" stroke-width="0.8"/>
+              <line x1="69" y1="10" x2="64" y2="15" stroke="#1a1e22" stroke-width="0.8"/>
+              <line x1="11" y1="70" x2="16" y2="65" stroke="#1a1e22" stroke-width="0.8"/>
+              <line x1="69" y1="70" x2="64" y2="65" stroke="#1a1e22" stroke-width="0.8"/>
             </svg>
           </div>
           <h3 class="topology-name">Fixed</h3>
