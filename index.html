@@ -453,125 +453,91 @@
 
       <div class="topology-grid">
         <!-- 01. Casement -->
-        <a href="aluminium-casement.html" class="topology-item">
+        <a href="aluminium-casement.html" class="topology-item" data-topo="casement">
           <div class="topology-circle" aria-hidden="true">
             <svg class="topology-svg" viewBox="0 0 80 80" fill="none">
-              <!-- Outer frame -->
-              <rect x="14" y="14" width="52" height="52" stroke="#13222b" stroke-width="2.4"/>
-              <line x1="40" y1="14" x2="40" y2="66" stroke="#c8d2cc" stroke-width="1.2" stroke-dasharray="2 2"/>
-              <!-- Left swinging sash -->
-              <g class="topo-casement-left">
-                <rect x="17" y="17" width="22" height="46" fill="#e9f3ed" fill-opacity="0.75" stroke="#13222b" stroke-width="1.8"/>
-                <line x1="35" y1="36" x2="35" y2="44" stroke="#289643" stroke-width="2" stroke-linecap="round"/>
-              </g>
-              <!-- Right swinging sash -->
-              <g class="topo-casement-right">
-                <rect x="41" y="17" width="22" height="46" fill="#e9f3ed" fill-opacity="0.75" stroke="#13222b" stroke-width="1.8"/>
-                <line x1="45" y1="36" x2="45" y2="44" stroke="#289643" stroke-width="2" stroke-linecap="round"/>
-              </g>
+              <rect x="13" y="13" width="54" height="54" fill="#1b302a" stroke="#13222b" stroke-width="2.5"/>
+              <line x1="40" y1="13" x2="40" y2="67" stroke="#47665c" stroke-width="1.2" stroke-dasharray="2 2"/>
+              <polygon id="topoCaseL" points="16,16 39,16 39,64 16,64" fill="#eaf4ee" stroke="#13222b" stroke-width="2" stroke-linejoin="round"/>
+              <polygon id="topoCaseR" points="41,16 64,16 64,64 41,64" fill="#eaf4ee" stroke="#13222b" stroke-width="2" stroke-linejoin="round"/>
+              <circle id="topoCaseHandleL" cx="35" cy="40" r="1.8" fill="#289643"/>
+              <circle id="topoCaseHandleR" cx="45" cy="40" r="1.8" fill="#289643"/>
             </svg>
           </div>
           <h3 class="topology-name">Casement</h3>
-          <p class="topology-caption">Side-hung inward &amp; outward sashes for wide ventilation</p>
+          <p class="topology-caption">Side-hung inward &amp; outward sashes</p>
         </a>
 
         <!-- 02. Sliding -->
-        <a href="aluminium-sliding.html" class="topology-item">
+        <a href="aluminium-sliding.html" class="topology-item" data-topo="sliding">
           <div class="topology-circle" aria-hidden="true">
             <svg class="topology-svg" viewBox="0 0 80 80" fill="none">
-              <!-- Outer track frame -->
-              <rect x="12" y="15" width="56" height="50" stroke="#13222b" stroke-width="2.4"/>
-              <!-- Fixed left glass pane -->
-              <rect x="16" y="19" width="25" height="42" fill="#f2f6f3" stroke="#7c8b82" stroke-width="1.5"/>
-              <!-- Animated sliding sash -->
-              <g class="topo-sliding-sash">
-                <rect x="39" y="18" width="26" height="44" fill="#e4f2e9" fill-opacity="0.82" stroke="#13222b" stroke-width="2"/>
-                <line x1="44" y1="35" x2="44" y2="45" stroke="#289643" stroke-width="2" stroke-linecap="round"/>
-                <path d="M56 40 H48 M51 37 L48 40 L51 43" stroke="#289643" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="11" y="15" width="58" height="50" fill="#1b302a" stroke="#13222b" stroke-width="2.5"/>
+              <rect x="14" y="18" width="27" height="44" fill="#dcece2" stroke="#13222b" stroke-width="1.6"/>
+              <g id="topoSlideSash">
+                <rect x="39" y="18" width="27" height="44" fill="#f3f9f5" stroke="#13222b" stroke-width="2"/>
+                <line x1="44" y1="35" x2="44" y2="45" stroke="#289643" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M58 40 H49 M52 37 L49 40 L52 43" stroke="#289643" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
               </g>
             </svg>
           </div>
           <h3 class="topology-name">Sliding</h3>
-          <p class="topology-caption">2-track &amp; 3-track effortless horizontal glide</p>
+          <p class="topology-caption">2-track &amp; 3-track horizontal glide</p>
         </a>
 
         <!-- 03. Top Hung -->
-        <a href="upvc-systems.html#casement" class="topology-item">
+        <a href="upvc-systems.html#casement" class="topology-item" data-topo="tophung">
           <div class="topology-circle" aria-hidden="true">
             <svg class="topology-svg" viewBox="0 0 80 80" fill="none">
-              <!-- Outer frame -->
-              <rect x="15" y="15" width="50" height="50" stroke="#13222b" stroke-width="2.4"/>
-              <!-- Opening friction-stay lines -->
-              <g class="topo-tophung-stay">
-                <line x1="17" y1="18" x2="40" y2="61" stroke="#289643" stroke-width="1.3" stroke-dasharray="3 2"/>
-                <line x1="63" y1="18" x2="40" y2="61" stroke="#289643" stroke-width="1.3" stroke-dasharray="3 2"/>
-              </g>
-              <!-- Animated top-hinged sash -->
-              <g class="topo-tophung-sash">
-                <rect x="18" y="18" width="44" height="44" fill="#e9f3ed" fill-opacity="0.78" stroke="#13222b" stroke-width="1.9"/>
-                <circle cx="24" cy="18" r="1.8" fill="#289643"/>
-                <circle cx="56" cy="18" r="1.8" fill="#289643"/>
-                <line x1="35" y1="57" x2="45" y2="57" stroke="#289643" stroke-width="2" stroke-linecap="round"/>
-              </g>
+              <rect x="15" y="14" width="50" height="50" fill="#1b302a" stroke="#13222b" stroke-width="2.5"/>
+              <line id="topoStayL" x1="18" y1="17" x2="18" y2="61" stroke="#6ce48c" stroke-width="1.6"/>
+              <line id="topoStayR" x1="62" y1="17" x2="62" y2="61" stroke="#6ce48c" stroke-width="1.6"/>
+              <polygon id="topoTopHungSash" points="18,17 62,17 62,61 18,61" fill="#eaf4ee" stroke="#13222b" stroke-width="2" stroke-linejoin="round"/>
+              <line id="topoTopHungHandle" x1="35" y1="57" x2="45" y2="57" stroke="#289643" stroke-width="2.2" stroke-linecap="round"/>
             </svg>
           </div>
           <h3 class="topology-name">Top Hung</h3>
-          <p class="topology-caption">Top-pivoted outward vent for rain-safe airflow</p>
+          <p class="topology-caption">Top-pivoted rain-safe vent</p>
         </a>
 
         <!-- 04. Slide and Fold -->
-        <a href="aluminium-doors.html#slide-fold" class="topology-item">
+        <a href="aluminium-doors.html#slide-fold" class="topology-item" data-topo="slidefold">
           <div class="topology-circle" aria-hidden="true">
             <svg class="topology-svg" viewBox="0 0 80 80" fill="none">
-              <!-- Wide bi-fold outer frame -->
-              <rect x="10" y="18" width="60" height="44" stroke="#13222b" stroke-width="2.4"/>
-              <!-- 4 accordion folding leaves -->
-              <g class="topo-fold-leaf-1">
-                <rect x="13" y="21" width="13.5" height="38" fill="#e9f3ed" fill-opacity="0.82" stroke="#13222b" stroke-width="1.6"/>
-              </g>
-              <g class="topo-fold-leaf-2">
-                <rect x="26.5" y="21" width="13.5" height="38" fill="#dcece2" fill-opacity="0.82" stroke="#13222b" stroke-width="1.6"/>
-              </g>
-              <g class="topo-fold-leaf-3">
-                <rect x="40" y="21" width="13.5" height="38" fill="#e9f3ed" fill-opacity="0.82" stroke="#13222b" stroke-width="1.6"/>
-              </g>
-              <g class="topo-fold-leaf-4">
-                <rect x="53.5" y="21" width="13.5" height="38" fill="#dcece2" fill-opacity="0.82" stroke="#13222b" stroke-width="1.6"/>
-                <line x1="63" y1="36" x2="63" y2="44" stroke="#289643" stroke-width="1.8" stroke-linecap="round"/>
-              </g>
+              <rect x="10" y="18" width="60" height="44" fill="#1b302a" stroke="#13222b" stroke-width="2.5"/>
+              <polygon id="topoFold1" points="13,21 26.5,21 26.5,59 13,59" fill="#eef6f1" stroke="#13222b" stroke-width="1.7" stroke-linejoin="round"/>
+              <polygon id="topoFold2" points="26.5,21 40,21 40,59 26.5,59" fill="#d7eadf" stroke="#13222b" stroke-width="1.7" stroke-linejoin="round"/>
+              <polygon id="topoFold3" points="40,21 53.5,21 53.5,59 40,59" fill="#eef6f1" stroke="#13222b" stroke-width="1.7" stroke-linejoin="round"/>
+              <polygon id="topoFold4" points="53.5,21 67,21 67,59 53.5,59" fill="#d7eadf" stroke="#13222b" stroke-width="1.7" stroke-linejoin="round"/>
             </svg>
           </div>
           <h3 class="topology-name">Slide and Fold</h3>
-          <p class="topology-caption">Multi-leaf accordion panels opening entire spans</p>
+          <p class="topology-caption">Accordion folding clear spans</p>
         </a>
 
         <!-- 05. Fixed -->
-        <a href="glazing.html" class="topology-item">
+        <a href="glazing.html" class="topology-item" data-topo="fixed">
           <div class="topology-circle" aria-hidden="true">
             <svg class="topology-svg" viewBox="0 0 80 80" fill="none">
               <defs>
                 <clipPath id="fixedGlassClip">
-                  <rect x="18" y="18" width="44" height="44"/>
+                  <rect x="17" y="17" width="46" height="46"/>
                 </clipPath>
               </defs>
-              <!-- Outer frame -->
-              <rect class="topo-fixed-pulse" x="14" y="14" width="52" height="52" stroke="#13222b" stroke-width="2.4"/>
-              <!-- Sealed fixed glazing pane -->
-              <rect x="18" y="18" width="44" height="44" fill="#ebf4ee" stroke="#7c8b82" stroke-width="1.4"/>
-              <!-- Corner glazing setting blocks -->
-              <rect x="18" y="18" width="5" height="2" fill="#289643"/>
-              <rect x="57" y="18" width="5" height="2" fill="#289643"/>
-              <rect x="18" y="60" width="5" height="2" fill="#289643"/>
-              <rect x="57" y="60" width="5" height="2" fill="#289643"/>
-              <!-- Animated daylight reflection sweep -->
+              <rect x="13" y="13" width="54" height="54" fill="#e6f2eb" stroke="#13222b" stroke-width="2.5"/>
+              <rect x="17" y="17" width="46" height="46" fill="#edf6f0" stroke="#7c8b82" stroke-width="1.4"/>
+              <rect x="17" y="17" width="6" height="2.2" fill="#289643"/>
+              <rect x="57" y="17" width="6" height="2.2" fill="#289643"/>
+              <rect x="17" y="60.8" width="6" height="2.2" fill="#289643"/>
+              <rect x="57" y="60.8" width="6" height="2.2" fill="#289643"/>
               <g clip-path="url(#fixedGlassClip)">
-                <polygon class="topo-fixed-sheen" points="22,18 32,18 20,62 10,62" fill="#ffffff" fill-opacity="0.85"/>
-                <polygon class="topo-fixed-sheen" points="35,18 39,18 27,62 23,62" fill="#289643" fill-opacity="0.18"/>
+                <polygon id="topoFixedSheen1" points="10,17 22,17 6,63 -6,63" fill="#ffffff" fill-opacity="0.9"/>
+                <polygon id="topoFixedSheen2" points="25,17 30,17 14,63 9,63" fill="#289643" fill-opacity="0.22"/>
               </g>
             </svg>
           </div>
           <h3 class="topology-name">Fixed</h3>
-          <p class="topology-caption">Sealed architectural picture &amp; facade glazing</p>
+          <p class="topology-caption">Sealed architectural glazing</p>
         </a>
       </div>
     </div>
